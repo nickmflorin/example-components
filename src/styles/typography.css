@@ -1,0 +1,20 @@
+/**
+ * Registers a conversation's sent and received fills, its wide text size and the type its bubbles
+ * share with the field that writes a turn as utilities.
+ *
+ * The fills are matte by design: a bubble is parted from the page by a hairline, never by a blur or
+ * a shadow, and a received turn is the one tinted surface in a transcript.
+ */
+@theme inline {
+  --color-conversation-sent: color-mix(in oklab, var(--foreground) 8%, var(--background));
+  --color-conversation-received: color-mix(in oklab, var(--primary) 9%, var(--card));
+  --color-conversation-received-border: color-mix(in oklab, var(--primary) 34%, var(--border));
+  /* The type scale has nothing between 14 and 16, and at the widest column 14 reads too small and
+     16 too large for a column of short turns. */
+  --text-conversation-wide: var(--text-md);
+  --text-conversation-wide--line-height: var(--text-md--line-height);
+}
+
+@utility conversation-text {
+  @apply text-sm leading-relaxed text-pretty @min-conversation-wide/conversation:text-conversation-wide;
+}

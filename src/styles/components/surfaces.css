@@ -1,0 +1,7 @@
+@utility raised-surface-controls {
+  --input-background: var(--surface-raised-inset);
+}
+
+@utility raised-surface {
+  @apply raised-surface-controls rounded-md border border-surface-raised-border bg-surface-raised;
+}

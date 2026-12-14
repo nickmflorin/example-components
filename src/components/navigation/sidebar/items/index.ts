@@ -1,0 +1,11 @@
+export { SidebarItem } from './SidebarItem';
+export type { SidebarItemProps } from './SidebarItem';
+export { SidebarItemBody } from './SidebarItemBody';
+export { SidebarItemDescription } from './SidebarItemDescription';
+export type { SidebarItemDescriptionProps } from './SidebarItemDescription';
+export { SidebarItemIcon } from './SidebarItemIcon';
+export type { SidebarItemIconProps } from './SidebarItemIcon';
+export { SidebarItemLabel } from './SidebarItemLabel';
+export type { SidebarItemLabelProps } from './SidebarItemLabel';
+export { SidebarItemTooltip } from './SidebarItemTooltip';
+export type { SidebarItemTooltipProps } from './SidebarItemTooltip';

@@ -1,0 +1,23 @@
+@layer components {
+  .skeleton {
+    @apply relative overflow-hidden bg-muted;
+    background-color: color-mix(in oklab, var(--color-primary) 8%, var(--color-muted));
+  }
+  .skeleton::after {
+    content: '';
+    @apply absolute inset-0 -translate-x-full;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in oklab, var(--color-primary) 15%, transparent),
+      transparent
+    );
+    animation: skeleton-shimmer 1.5s infinite;
+  }
+}
+
+@keyframes skeleton-shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}

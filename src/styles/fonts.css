@@ -1,0 +1,14 @@
+/* The faces are self-hosted, so nothing is fetched from a third party at render time. The package
+   imports them itself because its theme sets `--font-sans` to Montserrat, and a consumer importing
+   the theme without them would render the fallback stack. */
+@import '@fontsource/montserrat/400.css';
+@import '@fontsource/montserrat/500.css';
+@import '@fontsource/montserrat/600.css';
+@import '@fontsource/montserrat/700.css';
+
+/* A browser downloads a face only once some text on the page asks for it, so declaring all four
+   weights costs a consumer that renders none of them the `@font-face` rules and no font file. */
+@import '@fontsource/instrument-sans/400.css';
+@import '@fontsource/instrument-sans/500.css';
+@import '@fontsource/instrument-sans/600.css';
+@import '@fontsource/instrument-sans/700.css';

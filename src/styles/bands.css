@@ -1,0 +1,481 @@
+/**
+ * Defines a variant per direction for every band `breakpoints.css` declares, so a rule names the
+ * direction it reasons about rather than inheriting Tailwind's `max-` reading, which excludes the
+ * band it names.
+ *
+ * Each band takes five variants:
+ *
+ * 1. **Up**: `tablet-sm-up`, the band and every wider width.
+ * 2. **Down**: `tablet-sm-down`, the band and every narrower width.
+ * 3. **Only**: `tablet-sm-only`, the band alone.
+ * 4. **Above**: `tablet-sm-above`, every width past the band.
+ * 5. **Under**: `tablet-sm-under`, every width short of the band.
+ *
+ * A family name such as `tablet` spans both of its sizes, so `tablet-only` is a tablet in either
+ * orientation. A variant that would select every width or none, such as `phone-up` or
+ * `phone-under`, is not declared.
+ *
+ * The up and down forms both include the band they name, which is not Bootstrap's reading: its
+ * `down` stops before the band begins, so `tablet-up` and `tablet-down` here overlap on exactly
+ * `tablet-only`.
+ *
+ * Every band nests `@variant` rather than writing its widths with `theme()`, because `@variant` on
+ * an unknown name fails the build, where `theme()` on a missing key generates nothing and reports
+ * nothing.
+ */
+
+@custom-variant tablet-up {
+  @variant tablet-sm {
+    @slot;
+  }
+}
+
+@custom-variant laptop-up {
+  @variant laptop-sm {
+    @slot;
+  }
+}
+
+@custom-variant desktop-up {
+  @variant desktop-sm {
+    @slot;
+  }
+}
+
+@custom-variant ultrawide-up {
+  @variant ultrawide-sm {
+    @slot;
+  }
+}
+
+@custom-variant phone-down {
+  @variant max-tablet-sm {
+    @slot;
+  }
+}
+
+@custom-variant tablet-down {
+  @variant max-laptop-sm {
+    @slot;
+  }
+}
+
+@custom-variant laptop-down {
+  @variant max-desktop-sm {
+    @slot;
+  }
+}
+
+@custom-variant desktop-down {
+  @variant max-ultrawide-sm {
+    @slot;
+  }
+}
+
+@custom-variant phone-only {
+  @variant max-tablet-sm {
+    @slot;
+  }
+}
+
+@custom-variant tablet-only {
+  @variant tablet-sm {
+    @variant max-laptop-sm {
+      @slot;
+    }
+  }
+}
+
+@custom-variant laptop-only {
+  @variant laptop-sm {
+    @variant max-desktop-sm {
+      @slot;
+    }
+  }
+}
+
+@custom-variant desktop-only {
+  @variant desktop-sm {
+    @variant max-ultrawide-sm {
+      @slot;
+    }
+  }
+}
+
+@custom-variant ultrawide-only {
+  @variant ultrawide-sm {
+    @slot;
+  }
+}
+
+@custom-variant phone-md-up {
+  @variant phone-md {
+    @slot;
+  }
+}
+
+@custom-variant phone-lg-up {
+  @variant phone-lg {
+    @slot;
+  }
+}
+
+@custom-variant tablet-sm-up {
+  @variant tablet-sm {
+    @slot;
+  }
+}
+
+@custom-variant tablet-lg-up {
+  @variant tablet-lg {
+    @slot;
+  }
+}
+
+@custom-variant laptop-sm-up {
+  @variant laptop-sm {
+    @slot;
+  }
+}
+
+@custom-variant laptop-lg-up {
+  @variant laptop-lg {
+    @slot;
+  }
+}
+
+@custom-variant desktop-sm-up {
+  @variant desktop-sm {
+    @slot;
+  }
+}
+
+@custom-variant desktop-lg-up {
+  @variant desktop-lg {
+    @slot;
+  }
+}
+
+@custom-variant ultrawide-sm-up {
+  @variant ultrawide-sm {
+    @slot;
+  }
+}
+
+@custom-variant ultrawide-lg-up {
+  @variant ultrawide-lg {
+    @slot;
+  }
+}
+
+@custom-variant phone-sm-down {
+  @variant max-phone-md {
+    @slot;
+  }
+}
+
+@custom-variant phone-md-down {
+  @variant max-phone-lg {
+    @slot;
+  }
+}
+
+@custom-variant phone-lg-down {
+  @variant max-tablet-sm {
+    @slot;
+  }
+}
+
+@custom-variant tablet-sm-down {
+  @variant max-tablet-lg {
+    @slot;
+  }
+}
+
+@custom-variant tablet-lg-down {
+  @variant max-laptop-sm {
+    @slot;
+  }
+}
+
+@custom-variant laptop-sm-down {
+  @variant max-laptop-lg {
+    @slot;
+  }
+}
+
+@custom-variant laptop-lg-down {
+  @variant max-desktop-sm {
+    @slot;
+  }
+}
+
+@custom-variant desktop-sm-down {
+  @variant max-desktop-lg {
+    @slot;
+  }
+}
+
+@custom-variant desktop-lg-down {
+  @variant max-ultrawide-sm {
+    @slot;
+  }
+}
+
+@custom-variant ultrawide-sm-down {
+  @variant max-ultrawide-lg {
+    @slot;
+  }
+}
+
+@custom-variant phone-sm-only {
+  @variant max-phone-md {
+    @slot;
+  }
+}
+
+@custom-variant phone-md-only {
+  @variant phone-md {
+    @variant max-phone-lg {
+      @slot;
+    }
+  }
+}
+
+@custom-variant phone-lg-only {
+  @variant phone-lg {
+    @variant max-tablet-sm {
+      @slot;
+    }
+  }
+}
+
+@custom-variant tablet-sm-only {
+  @variant tablet-sm {
+    @variant max-tablet-lg {
+      @slot;
+    }
+  }
+}
+
+@custom-variant tablet-lg-only {
+  @variant tablet-lg {
+    @variant max-laptop-sm {
+      @slot;
+    }
+  }
+}
+
+@custom-variant laptop-sm-only {
+  @variant laptop-sm {
+    @variant max-laptop-lg {
+      @slot;
+    }
+  }
+}
+
+@custom-variant laptop-lg-only {
+  @variant laptop-lg {
+    @variant max-desktop-sm {
+      @slot;
+    }
+  }
+}
+
+@custom-variant desktop-sm-only {
+  @variant desktop-sm {
+    @variant max-desktop-lg {
+      @slot;
+    }
+  }
+}
+
+@custom-variant desktop-lg-only {
+  @variant desktop-lg {
+    @variant max-ultrawide-sm {
+      @slot;
+    }
+  }
+}
+
+@custom-variant ultrawide-sm-only {
+  @variant ultrawide-sm {
+    @variant max-ultrawide-lg {
+      @slot;
+    }
+  }
+}
+
+@custom-variant ultrawide-lg-only {
+  @variant ultrawide-lg {
+    @slot;
+  }
+}
+
+@custom-variant phone-above {
+  @variant tablet-sm {
+    @slot;
+  }
+}
+
+@custom-variant tablet-above {
+  @variant laptop-sm {
+    @slot;
+  }
+}
+
+@custom-variant laptop-above {
+  @variant desktop-sm {
+    @slot;
+  }
+}
+
+@custom-variant desktop-above {
+  @variant ultrawide-sm {
+    @slot;
+  }
+}
+
+@custom-variant tablet-under {
+  @variant max-tablet-sm {
+    @slot;
+  }
+}
+
+@custom-variant laptop-under {
+  @variant max-laptop-sm {
+    @slot;
+  }
+}
+
+@custom-variant desktop-under {
+  @variant max-desktop-sm {
+    @slot;
+  }
+}
+
+@custom-variant ultrawide-under {
+  @variant max-ultrawide-sm {
+    @slot;
+  }
+}
+
+@custom-variant phone-sm-above {
+  @variant phone-md {
+    @slot;
+  }
+}
+
+@custom-variant phone-md-above {
+  @variant phone-lg {
+    @slot;
+  }
+}
+
+@custom-variant phone-lg-above {
+  @variant tablet-sm {
+    @slot;
+  }
+}
+
+@custom-variant tablet-sm-above {
+  @variant tablet-lg {
+    @slot;
+  }
+}
+
+@custom-variant tablet-lg-above {
+  @variant laptop-sm {
+    @slot;
+  }
+}
+
+@custom-variant laptop-sm-above {
+  @variant laptop-lg {
+    @slot;
+  }
+}
+
+@custom-variant laptop-lg-above {
+  @variant desktop-sm {
+    @slot;
+  }
+}
+
+@custom-variant desktop-sm-above {
+  @variant desktop-lg {
+    @slot;
+  }
+}
+
+@custom-variant desktop-lg-above {
+  @variant ultrawide-sm {
+    @slot;
+  }
+}
+
+@custom-variant ultrawide-sm-above {
+  @variant ultrawide-lg {
+    @slot;
+  }
+}
+
+@custom-variant phone-md-under {
+  @variant max-phone-md {
+    @slot;
+  }
+}
+
+@custom-variant phone-lg-under {
+  @variant max-phone-lg {
+    @slot;
+  }
+}
+
+@custom-variant tablet-sm-under {
+  @variant max-tablet-sm {
+    @slot;
+  }
+}
+
+@custom-variant tablet-lg-under {
+  @variant max-tablet-lg {
+    @slot;
+  }
+}
+
+@custom-variant laptop-sm-under {
+  @variant max-laptop-sm {
+    @slot;
+  }
+}
+
+@custom-variant laptop-lg-under {
+  @variant max-laptop-lg {
+    @slot;
+  }
+}
+
+@custom-variant desktop-sm-under {
+  @variant max-desktop-sm {
+    @slot;
+  }
+}
+
+@custom-variant desktop-lg-under {
+  @variant max-desktop-lg {
+    @slot;
+  }
+}
+
+@custom-variant ultrawide-sm-under {
+  @variant max-ultrawide-sm {
+    @slot;
+  }
+}
+
+@custom-variant ultrawide-lg-under {
+  @variant max-ultrawide-lg {
+    @slot;
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "extends": "@tooling/tsconfig/tsconfig.react-app.json",
+  "compilerOptions": {
+    "paths": {
+      "@/*": ["./src/*"]
+    },
+    // vitest.setup.ts uses import.meta.glob, which vite/client declares.
+    "types": ["vite/client"]
+  },
+  "include": [
+    "src/**/*",
+    "tests/**/*",
+    "vitest.config.ts",
+    "vitest.setup.ts",
+    "vitest.dom.setup.ts"
+  ]
+}

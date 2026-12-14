@@ -1,0 +1,11 @@
+export type { SegmentSurface, UseSegmentSurfaceParams } from './hooks/use-segment-surface';
+export { useSegmentSurface } from './hooks/use-segment-surface';
+export { SegmentedControl } from './SegmentedControl';
+export type { SegmentedControlProps } from './SegmentedControl';
+export { SegmentedControlButton } from './SegmentedControlButton';
+export type { SegmentedControlButtonProps } from './SegmentedControlButton';
+export { SegmentedControlLink } from './SegmentedControlLink';
+export type { SegmentedControlLinkProps } from './SegmentedControlLink';
+export { SegmentLabel } from './SegmentLabel';
+export type { SegmentLabelProps } from './SegmentLabel';
+export type { SegmentBaseProps, SegmentContentProps, SegmentProps } from './types';

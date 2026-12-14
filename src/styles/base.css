@@ -1,0 +1,39 @@
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  [data-focus-ring] {
+    outline-style: none;
+  }
+
+  /**
+   * Styles an enabled button with the pointer cursor.
+   *
+   * The rule sits here rather than in the button components, so the registry's files stay diffable
+   * against the upstream registry they are copied from.
+   */
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+
+  html {
+    font-size: var(--font-size);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    line-height: 1.5;
+  }
+  h1 {
+    @apply text-2xl font-semibold;
+  }
+  h2 {
+    @apply text-xl font-semibold;
+  }
+  h3 {
+    @apply text-lg font-semibold;
+  }
+}

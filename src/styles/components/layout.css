@@ -1,0 +1,19 @@
+@utility text-page-title {
+  font-size: var(--text-2xl);
+  /* The line height reads `--tw-leading`, which a caller's `leading-*` sets, ahead of the size's
+     own line height, so a caller's leading wins whichever rule Tailwind sorts later. */
+  line-height: var(--tw-leading, var(--text-2xl--line-height));
+  /* A custom utility sorts ahead of Tailwind's own, and a caller's variant sorts after every base
+     rule, so `laptop-lg-up:text-4xl` on the title still overrides this step. */
+  @variant sm {
+    font-size: 1.75rem;
+  }
+}
+
+@utility text-page-description {
+  font-size: var(--text-sm);
+  line-height: var(--tw-leading, var(--text-sm--line-height));
+  @variant sm {
+    font-size: 0.9375rem;
+  }
+}

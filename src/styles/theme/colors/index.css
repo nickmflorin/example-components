@@ -1,0 +1,276 @@
+@import './status.css';
+@import './roles.css';
+@import './variants.css';
+
+/**
+ * Defines the colour anchors every role is named from.
+ *
+ * A rebrand changes these values and no component.
+ */
+:root {
+  --white: oklch(1 0 0); /* #FFFFFF */
+  --gold: oklch(0.7665 0.1387 91.06); /* #D4AF37 */
+  --gold-light: oklch(0.8347 0.1209 89.42); /* #E8C566 */
+  --gold-bright: oklch(0.9208 0.06487 90.86); /* #F5E4B4 */
+  --ink: oklch(0.243 0.0123 264.3); /* #1D2026 */
+  --gray-light: oklch(0.6007 0.009653 248); /* #7C8186 */
+  --near-black: oklch(0.1556 0.0017 17.34); /* #0D0C0C */
+  --garnet: oklch(0.58 0.115 25); /* #B45D57 */
+  --copper: oklch(0.77 0.12 62); /* #EBA25F */
+  --orange: oklch(0.775 0.152 78); /* #E9A825 */
+  --sage: oklch(0.7189 0.0998 144.86); /* #7CB57D */
+  --steel: oklch(0.7 0.08 240); /* #6FA5CB */
+  --slate: oklch(0.66 0.012 258); /* #8E939A */
+  --ink-warm: oklch(0.18 0.017 84); /* #151109 */
+  --iris: oklch(0.72 0.12 295); /* #AA95E8 */
+}
+
+/**
+ * Defines the light palette, named by role.
+ */
+:root {
+  /* The browser's own stylesheet reads the scheme: Chrome's autofill fill and text, the scrollbars,
+     and the native popups of a select or a date picker are all light-dark() values. */
+  color-scheme: light;
+
+  --background: var(--white);
+  --foreground: var(--ink);
+  --card: var(--background);
+  --card-foreground: var(--foreground);
+  --card-rail: oklch(0.97 0.002 286);
+  --card-rail-divider: oklch(0.92 0.004 286);
+  --rail-btn-border: oklch(0.87 0.005 286);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+
+  --primary: oklch(0.8 0.165 91);
+  --primary-foreground: var(--ink);
+  --primary-dull: var(--gold);
+  --primary-text: oklch(from var(--primary) 0.5 calc(c * 0.65) h);
+
+  --secondary: var(--gold-light);
+  --secondary-foreground: var(--near-black);
+
+  --muted: oklch(from var(--surface-raised) 0.9674 c h);
+  --muted-foreground: var(--gray-light);
+
+  --accent: var(--muted);
+  --accent-foreground: var(--foreground);
+
+  --border: oklch(from var(--surface-raised) 0.9197 c h);
+  --input: var(--border);
+  /* A text field's tokens are declared apart from `--input`, which the other controls read, so a
+     text field can change without moving them. */
+  --input-background: var(--surface-raised);
+  --input-border: var(--border);
+  /* The control tokens are declared apart from the input tokens, so a field and a button can be
+     restyled without one dragging the other with it. */
+  --control-border: var(--border);
+  --control-background: var(--background);
+  --control-background-hover: oklch(from var(--foreground) l c h / 0.1);
+  /* An unchecked box's border has to meet 3:1 contrast against the page, card and dialog surfaces,
+     so it is opaque and darker than the primary. */
+  --checkbox-border: oklch(from var(--primary) 0.665 calc(c * 0.82) h);
+  /* The hover border takes `--primary-text`, because the plain primary falls below 3:1 on white. */
+  --checkbox-border-hover: var(--primary-text);
+  --checkbox-background: color-mix(in oklab, var(--primary) 10%, transparent);
+  --checkbox-background-hover: color-mix(in oklab, var(--primary) 30%, transparent);
+  --ring: var(--primary);
+  --switch-background: var(--border);
+
+  /* The seven tokens beneath this comment are deprecated. The navigation sidebar, which the
+     app's rail is built on, reads none of them: its item states take
+     `--sidebar-active-foreground`, `--sidebar-active-glow`, `--sidebar-hover` and
+     `--sidebar-pressed`. The seven remain only for the sidebars and menus still built on the shadcn
+     sidebar primitive. */
+  --sidebar: var(--background);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-border: var(--border);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-ring: var(--ring);
+  --sidebar-active-foreground: var(--ink);
+  --sidebar-active-glow: oklch(from var(--primary) l c h / 0.32);
+  /* The hover and pressed fills are declared per palette because the direction inverts: black
+     itself is only 1.17:1 against the dark raised surface, so a fill that darkened there would be
+     invisible at every value. */
+  --sidebar-hover: oklch(from var(--surface-raised) 0.965 c h);
+  --sidebar-pressed: oklch(from var(--surface-raised) 0.93 c h);
+
+  --surface-raised: var(--white);
+  --surface-raised-border: var(--border);
+  --surface-raised-hover: color-mix(in oklab, var(--surface-raised) 95%, var(--foreground));
+  --surface-raised-inset: color-mix(in oklab, var(--surface-raised) 94%, var(--foreground));
+  --surface-raised-inset-hover: color-mix(in oklab, var(--surface-raised) 89%, var(--foreground));
+  /* A control drawn on the raised surface needs a fill of its own to read as a control there:
+     `--control-background` is the raised surface's own white on this palette, and a translucent
+     tint of the border on the dark one, and neither separates from the surface. */
+  --surface-raised-control: oklch(from var(--surface-raised-border) l c h / 0.25);
+
+  /* A floating layer is opened from a control on the raised surface and has to read as lifted off
+     it, and on the dark palette `--popover` resolves a step darker than that control, which reads
+     as receding. The floating tokens are declared apart from `--popover`, which the cards and the
+     toasts also read. */
+  --surface-floating: var(--surface-raised);
+  --surface-floating-foreground: var(--foreground);
+  /* The token `--accent` resolves too near the raised surface on the dark palette for a hovered row
+     to read as picked out of it. The hover fill is declared apart from `--accent`, which the
+     sidebar and the inputs read. */
+  --surface-floating-hover: oklch(from var(--surface-raised-border) l c h / 0.5);
+
+  --iris-vivid: oklch(from var(--iris) 0.55 calc(c * 1.05) h);
+  --iris-strong: oklch(from var(--iris) 0.42 calc(c * 0.9) h);
+  --iris-on-vivid: var(--white);
+
+  --copper-vivid: oklch(from var(--copper) 0.55 calc(c * 1.05) h);
+  --copper-strong: oklch(from var(--copper) 0.42 calc(c * 0.9) h);
+  --copper-on-vivid: var(--white);
+
+  --gold-vivid: oklch(from var(--gold) 0.55 calc(c * 1.05) h);
+  --gold-strong: oklch(from var(--gold) 0.42 calc(c * 0.9) h);
+  --gold-on-vivid: var(--white);
+
+  --orange-vivid: oklch(from var(--orange) 0.55 calc(c * 1.05) h);
+  --orange-strong: oklch(from var(--orange) 0.42 calc(c * 0.9) h);
+  --orange-on-vivid: var(--white);
+
+  --chart-1: var(--gold);
+  --chart-2: var(--gold-light);
+  --chart-3: var(--ink);
+  --chart-4: oklch(0.7 0.01 252);
+  --chart-5: var(--near-black);
+
+  --included-mark: var(--foreground);
+
+  --item-detail-fade-strong: rgba(255, 255, 255, 0.5);
+  --item-detail-fade-soft: rgba(255, 255, 255, 0.12);
+  --item-detail-fade-edge: rgba(255, 255, 255, 0.2);
+}
+
+/**
+ * Defines the dark palette, which redeclares only the roles that change.
+ */
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.13 0.01 250);
+  --foreground: oklch(0.98 0.01 250);
+  --card: oklch(0.17 0.01 250);
+  --card-rail: oklch(0.23 0.003 248);
+  --card-rail-divider: oklch(0.27 0.003 248);
+  --rail-btn-border: oklch(0.3 0.003 248);
+
+  --muted: oklch(from var(--surface-raised) 0.22 c h);
+  --muted-foreground: oklch(0.7 0.01 252);
+
+  --border: oklch(from var(--surface-raised) 0.25 c h);
+  --input-background: var(--surface-raised);
+  --input-border: var(--surface-raised-border);
+  /* A translucent fill reads as a tint of the page, where an opaque one would read as a surface of
+     its own. */
+  --control-background: oklch(from var(--border) l c h / 0.3);
+  /* The checkbox border is mixed into the background rather than made translucent, so it stays
+     opaque and meets 3:1 contrast against every dark surface. */
+  --checkbox-border: color-mix(in oklab, var(--primary) 60%, var(--background));
+
+  --primary-foreground: var(--background);
+  --primary-text: var(--primary);
+
+  --iris-vivid: var(--iris);
+  --iris-strong: oklch(from var(--iris) 0.87 calc(c * 0.5) h);
+  --iris-on-vivid: var(--ink-warm);
+
+  --copper-vivid: var(--copper);
+  --copper-strong: oklch(from var(--copper) 0.87 calc(c * 0.5) h);
+  --copper-on-vivid: var(--ink-warm);
+
+  --gold-vivid: var(--gold);
+  --gold-strong: oklch(from var(--gold) 0.87 calc(c * 0.5) h);
+  --gold-on-vivid: var(--ink-warm);
+
+  --orange-vivid: var(--orange);
+  --orange-strong: oklch(from var(--orange) 0.87 calc(c * 0.5) h);
+  --orange-on-vivid: var(--ink-warm);
+
+  /* The rail sits a step below the page so it reads as beneath it. */
+  --sidebar: oklch(0.11 0.01 250);
+  --sidebar-border: oklch(from var(--surface-raised) 0.2 c h);
+  --sidebar-active-foreground: var(--background);
+  --sidebar-hover: oklch(from var(--surface-raised) 0.24 c h);
+  --sidebar-pressed: oklch(from var(--surface-raised) 0.29 c h);
+
+  --surface-raised: oklch(0.2039 0.002529 247.95); /* #161718 */
+  --surface-raised-border: oklch(0.2967 0.007768 264.45); /* #2B2D31 */
+
+  /* A near-black ink vanishes against the dark page, so the two that are near-black on the light
+     palette flip light; the golds and the mid grey hold contrast on both. */
+  --chart-3: var(--foreground);
+  --chart-5: oklch(0.55 0.01 252);
+
+  --included-mark: oklch(from var(--foreground) l c h / 0.45);
+
+  --item-detail-fade-strong: rgba(0, 0, 0, 0.72);
+  --item-detail-fade-soft: rgba(0, 0, 0, 0.38);
+  --item-detail-fade-edge: rgba(0, 0, 0, 0.42);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-card-rail: var(--card-rail);
+  --color-card-rail-divider: var(--card-rail-divider);
+  --color-rail-btn-border: var(--rail-btn-border);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-dull: var(--primary-dull);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-input-border: var(--input-border);
+  --color-control-border: var(--control-border);
+  --color-control-background: var(--control-background);
+  --color-control-background-hover: var(--control-background-hover);
+  --color-checkbox-border: var(--checkbox-border);
+  --color-checkbox-border-hover: var(--checkbox-border-hover);
+  --color-checkbox-background: var(--checkbox-background);
+  --color-checkbox-background-hover: var(--checkbox-background-hover);
+  --color-ring: var(--ring);
+  --color-switch-background: var(--switch-background);
+  /* The seven sidebar mappings beneath this comment are deprecated, as are the shadcn sidebar
+     tokens they expose as utilities. */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-active-foreground: var(--sidebar-active-foreground);
+  --color-sidebar-active-glow: var(--sidebar-active-glow);
+  --color-sidebar-hover: var(--sidebar-hover);
+  --color-sidebar-pressed: var(--sidebar-pressed);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-raised-border: var(--surface-raised-border);
+  --color-surface-raised-control: var(--surface-raised-control);
+  --color-surface-raised-hover: var(--surface-raised-hover);
+  --color-surface-raised-inset: var(--surface-raised-inset);
+  --color-surface-raised-inset-hover: var(--surface-raised-inset-hover);
+  --color-surface-floating: var(--surface-floating);
+  --color-surface-floating-foreground: var(--surface-floating-foreground);
+  --color-surface-floating-hover: var(--surface-floating-hover);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+}

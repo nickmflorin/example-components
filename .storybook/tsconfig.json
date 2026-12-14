@@ -1,0 +1,12 @@
+{
+  // The lint/editor surface for the Storybook wiring, which the workspace tsconfig does not
+  // include. Nothing emits from this config — Storybook bundles these files itself; this exists so
+  // the type-aware linter and the editor resolve them through a real project.
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "composite": false,
+    "noEmit": true,
+    "rootDir": ".."
+  },
+  "include": ["./*.ts"]
+}

@@ -1,0 +1,75 @@
+@layer components {
+  :where([data-slot='badge'][data-color][data-variant='compact']) {
+    color: var(--role-text);
+  }
+
+  :where(
+    [data-slot='badge'][data-color][data-variant='compact']:not(
+        [data-hover-color]:not(:is([data-selected], [data-state='open']))
+      ):is(button, a[href]):not(:disabled, [data-disabled], [aria-disabled='true'])
+  ):hover {
+    color: var(--role-text-hover, var(--role-text));
+  }
+
+  :where(
+    [data-slot='badge'][data-color][data-variant='compact']:is(button, a[href]):not(
+        :disabled,
+        [data-disabled],
+        [aria-disabled='true']
+      )
+  ):active {
+    color: var(--role-text-active, var(--role-text-hover, var(--role-text)));
+  }
+
+  .badge-halo {
+    animation: badge-halo 1.8s ease-out infinite;
+  }
+
+  .badge-shimmer {
+    overflow: hidden;
+  }
+
+  .badge-shimmer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      100deg,
+      transparent 25%,
+      rgb(255 255 255 / 0.2) 50%,
+      transparent 75%
+    );
+    transform: translateX(-100%);
+    animation: badge-shimmer 2s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .badge-halo {
+      animation: none;
+    }
+
+    .badge-shimmer::after {
+      animation: none;
+      display: none;
+    }
+  }
+}
+
+@keyframes badge-halo {
+  from {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--role-text) 40%, transparent);
+  }
+  to {
+    box-shadow: 0 0 0 0.3em transparent;
+  }
+}
+
+@keyframes badge-shimmer {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}

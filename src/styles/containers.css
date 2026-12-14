@@ -1,0 +1,31 @@
+@theme {
+  --container-sidebar: 250px;
+  --container-sidebar-wide: 270px;
+}
+
+@theme {
+  --container-conversation: 560px;
+  --container-conversation-wide: 880px;
+}
+
+@theme {
+  --container-markdown: 560px;
+  --container-markdown-wide: 880px;
+}
+
+@theme {
+  --container-catalogue-rows: 700px;
+  --container-catalogue-sm: 520px;
+}
+
+@custom-variant user-message-md {
+  @container user-message (min-width: 24rem) {
+    @slot;
+  }
+}
+
+@custom-variant user-message-lg {
+  @container user-message (min-width: 40rem) {
+    @slot;
+  }
+}

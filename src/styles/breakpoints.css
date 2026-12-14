@@ -1,0 +1,47 @@
+/**
+ * Registers the window widths an application splits its layout at, each the lower edge of a band
+ * named for the device class it admits.
+ *
+ * Each device family splits into `-sm`, held upright, and `-lg`, turned landscape or grown. The
+ * phone family takes a third size because handsets cluster between 360 and 430 CSS pixels, so
+ * `phone-md` is the stretch past the widest handset that is still too narrow to be a phone turned
+ * landscape.
+ *
+ * The stops are anchored on Material Design's window size classes, and they are declared in px
+ * because a media query resolves `rem` against the browser's initial font size, so a rem stop would
+ * move for a reader who raised their browser default.
+ *
+ * Tailwind's own `sm` to `2xl` scale stays in force beside these, and the two do not interleave in
+ * the cascade: Tailwind orders a breakpoint variant by the unit of its width before the number, so
+ * every px stop here emits before Tailwind's rem stops, and every band from `bands.css` emits after
+ * both. So `laptop-lg-up:p-5` beside `xl:p-8` wins at every width despite being the narrower, and
+ * one property takes its variants from one scale.
+ */
+@theme {
+  --breakpoint-phone-md: 430px;
+  --breakpoint-phone-lg: 600px;
+  --breakpoint-tablet-sm: 768px;
+  --breakpoint-tablet-lg: 860px;
+  --breakpoint-laptop-sm: 1024px;
+  --breakpoint-laptop-lg: 1100px;
+  --breakpoint-desktop-sm: 1440px;
+  --breakpoint-desktop-lg: 1720px;
+  --breakpoint-ultrawide-sm: 1920px;
+  --breakpoint-ultrawide-lg: 2500px;
+}
+
+/**
+ * Registers the window widths the sidebar changes shape at, named for what happens there rather
+ * than for the device that is that wide.
+ *
+ * Each is `theme()` rather than `var()`, because a media query cannot read a custom property, so
+ * `var(--breakpoint-phone-lg)` would compile into a query that never matches.
+ *
+ * Neither sorts by width. Tailwind stores the `theme()` string rather than a length, so both emit
+ * after every px and rem stop and order between themselves by comparing those strings, and
+ * anchoring either to a stop whose name sorts differently swaps them with nothing reporting it.
+ */
+@theme {
+  --breakpoint-sidebar-narrow: theme(--breakpoint-phone-lg);
+  --breakpoint-sidebar-wide: theme(--breakpoint-tablet-lg);
+}

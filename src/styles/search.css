@@ -1,0 +1,13 @@
+/**
+ * Styles a search field without the controls Chrome draws into it.
+ *
+ * Chrome's cancel button ignores the theme's colours and takes no styling beyond `appearance`, so
+ * the controls are removed, and Escape and ordinary editing still clear the field.
+ */
+input[type='search']::-webkit-search-cancel-button,
+input[type='search']::-webkit-search-decoration,
+input[type='search']::-webkit-search-results-button,
+input[type='search']::-webkit-search-results-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}

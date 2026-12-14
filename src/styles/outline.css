@@ -1,0 +1,82 @@
+/**
+ * Defines the outline states and the outlines drawn in them.
+ *
+ * The hover variants sit behind `@media (hover: hover)` because a touch browser applies `:hover` on
+ * a tap and leaves it applied. The press variant on a container keys on `[data-press-target]`
+ * because `:active` matches every ancestor of the pressed element. Each utility's offset is the
+ * negative of its width because an outline paints outside the box and an `overflow-hidden`
+ * ancestor clips it.
+ */
+
+@custom-variant hovered {
+  @media (hover: hover) {
+    &:hover {
+      @slot;
+    }
+  }
+}
+
+@custom-variant hovered-within {
+  @media (hover: hover) {
+    &:has(:hover) {
+      @slot;
+    }
+  }
+}
+
+@custom-variant focused (&:focus-visible);
+
+@custom-variant focused-within (&:has(:focus-visible));
+
+@custom-variant pressed (&:active);
+
+@custom-variant pressed-within (&:has([data-press-target]:active));
+
+@utility outline-hover {
+  outline-style: solid;
+  outline-width: 1px;
+  outline-color: color-mix(in oklab, var(--color-primary) 40%, transparent);
+  outline-offset: -1px;
+}
+
+@utility outline-focus {
+  outline-style: solid;
+  outline-width: 2px;
+  outline-color: color-mix(in oklab, var(--color-ring) 50%, transparent);
+  outline-offset: -2px;
+}
+
+@utility outline-press {
+  outline-style: solid;
+  outline-width: 1.5px;
+  outline-color: var(--color-primary);
+  outline-offset: -1.5px;
+}
+
+@utility outline-interactive {
+  @variant hovered {
+    @apply outline-hover;
+  }
+
+  @variant focused {
+    @apply outline-focus;
+  }
+
+  @variant pressed {
+    @apply outline-press;
+  }
+}
+
+@utility outline-interactive-within {
+  @variant hovered-within {
+    @apply outline-hover;
+  }
+
+  @variant focused-within {
+    @apply outline-focus;
+  }
+
+  @variant pressed-within {
+    @apply outline-press;
+  }
+}

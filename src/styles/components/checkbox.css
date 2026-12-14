@@ -1,0 +1,19 @@
+@layer components {
+  :where([data-slot='checkbox'][data-color]):is(
+    [data-state='checked'],
+    [data-state='indeterminate']
+  ) {
+    border-color: var(--role-fill);
+    background-color: var(--role-fill);
+    color: var(--role-on-fill);
+  }
+
+  :where([data-slot='checkbox'][data-color]):is(
+      [data-state='checked'],
+      [data-state='indeterminate']
+    ):is([data-disabled], :disabled) {
+    border-color: var(--role-fill-disabled, var(--role-fill));
+    background-color: var(--role-fill-disabled, var(--role-fill));
+    color: var(--role-on-fill-disabled, var(--role-on-fill));
+  }
+}

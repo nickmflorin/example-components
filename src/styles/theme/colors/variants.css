@@ -1,0 +1,344 @@
+@layer components {
+  :where(
+    [data-color][data-variant='solid']:not(
+        [data-selected-variant]:is([data-selected], [data-state='open']),
+        [data-hover-variant]:not(:is([data-selected], [data-state='open'])):is(button, a[href]):not(
+            :disabled,
+            [data-disabled],
+            [aria-disabled='true']
+          ):is(:hover, :active)
+      ),
+    [data-color][data-selected-variant='solid']:is([data-selected], [data-state='open']),
+    [data-color][data-hover-variant='solid']:not(:is([data-selected], [data-state='open'])):is(
+        button,
+        a[href]
+      ):not(:disabled, [data-disabled], [aria-disabled='true']):is(:hover, :active)
+  ) {
+    background-color: var(--role-fill);
+    color: var(--role-on-fill);
+    outline: 1px solid var(--role-fill);
+    outline-offset: -1px;
+  }
+
+  :where(
+    :is(
+        [data-color][data-variant='solid']:not(
+            [data-selected-variant]:is([data-selected], [data-state='open'])
+          ),
+        [data-color][data-selected-variant='solid']:is([data-selected], [data-state='open'])
+      ):not(
+        :is([data-hover-variant], [data-hover-color]):not(:is([data-selected], [data-state='open']))
+      ):is(button, a[href]):not(:disabled, [data-disabled], [aria-disabled='true'])
+  ):hover {
+    background-color: var(--role-fill-hover, var(--role-fill));
+    outline-color: var(--role-fill-hover, var(--role-fill));
+  }
+
+  :where(
+    :is(
+        [data-color][data-variant='solid']:not(
+            [data-selected-variant]:is([data-selected], [data-state='open']),
+            [data-hover-variant]:not(:is([data-selected], [data-state='open']))
+          ),
+        [data-color][data-selected-variant='solid']:is([data-selected], [data-state='open']),
+        [data-color][data-hover-variant='solid']:not(:is([data-selected], [data-state='open']))
+      ):is(button, a[href]):not(:disabled, [data-disabled], [aria-disabled='true'])
+  ):active {
+    background-color: var(--role-fill-active, var(--role-fill-hover, var(--role-fill)));
+    outline-color: var(--role-fill-active, var(--role-fill-hover, var(--role-fill)));
+  }
+
+  :where(
+    [data-color][data-variant='solid']:not(
+        [data-selected-variant]:is([data-selected], [data-state='open'])
+      ),
+    [data-color][data-selected-variant='solid']:is([data-selected], [data-state='open'])
+  ):is([data-disabled], :disabled) {
+    background-color: var(--role-fill-disabled, var(--role-fill));
+    color: var(--role-on-fill-disabled, var(--role-on-fill));
+    outline-color: var(--role-fill-disabled, var(--role-fill));
+  }
+
+  :where(
+    [data-color][data-variant='soft']:not(
+        [data-selected-variant]:is([data-selected], [data-state='open']),
+        [data-hover-variant]:not(:is([data-selected], [data-state='open'])):is(button, a[href]):not(
+            :disabled,
+            [data-disabled],
+            [aria-disabled='true']
+          ):is(:hover, :active)
+      ),
+    [data-color][data-selected-variant='soft']:is([data-selected], [data-state='open']),
+    [data-color][data-hover-variant='soft']:not(:is([data-selected], [data-state='open'])):is(
+        button,
+        a[href]
+      ):not(:disabled, [data-disabled], [aria-disabled='true']):is(:hover, :active)
+  ) {
+    background-color: var(--role-tint);
+    color: var(--role-text);
+  }
+
+  :where(
+    :is(
+        [data-color][data-variant='soft']:not(
+            [data-selected-variant]:is([data-selected], [data-state='open'])
+          ),
+        [data-color][data-selected-variant='soft']:is([data-selected], [data-state='open'])
+      ):not(
+        :is([data-hover-variant], [data-hover-color]):not(:is([data-selected], [data-state='open']))
+      ):is(button, a[href]):not(:disabled, [data-disabled], [aria-disabled='true'])
+  ):hover {
+    background-color: var(--role-tint-hover, var(--role-tint));
+  }
+
+  :where(
+    :is(
+        [data-color][data-variant='soft']:not(
+            [data-selected-variant]:is([data-selected], [data-state='open']),
+            [data-hover-variant]:not(:is([data-selected], [data-state='open']))
+          ),
+        [data-color][data-selected-variant='soft']:is([data-selected], [data-state='open']),
+        [data-color][data-hover-variant='soft']:not(:is([data-selected], [data-state='open']))
+      ):is(button, a[href]):not(:disabled, [data-disabled], [aria-disabled='true'])
+  ):active {
+    background-color: var(--role-tint-active, var(--role-tint-hover, var(--role-tint)));
+  }
+
+  :where(
+    [data-color][data-variant='soft']:not(
+        [data-selected-variant]:is([data-selected], [data-state='open'])
+      ),
+    [data-color][data-selected-variant='soft']:is([data-selected], [data-state='open'])
+  ):is([data-disabled], :disabled) {
+    background-color: var(--role-tint-disabled, var(--role-tint));
+    color: var(--role-text-disabled, var(--role-text));
+  }
+
+  :where(
+    [data-color][data-variant='outlined']:not(
+        [data-selected-variant]:is([data-selected], [data-state='open']),
+        [data-hover-variant]:not(:is([data-selected], [data-state='open'])):is(button, a[href]):not(
+            :disabled,
+            [data-disabled],
+            [aria-disabled='true']
+          ):is(:hover, :active)
+      ),
+    [data-color][data-selected-variant='outlined']:is([data-selected], [data-state='open']),
+    [data-color][data-hover-variant='outlined']:not(:is([data-selected], [data-state='open'])):is(
+        button,
+        a[href]
+      ):not(:disabled, [data-disabled], [aria-disabled='true']):is(:hover, :active)
+  ) {
+    background-color: var(--role-wash);
+    color: var(--role-text);
+    outline: 1px solid var(--role-edge);
+    outline-offset: -1px;
+  }
+
+  :where(
+    :is(
+        [data-color][data-variant='outlined']:not(
+            [data-selected-variant]:is([data-selected], [data-state='open'])
+          ),
+        [data-color][data-selected-variant='outlined']:is([data-selected], [data-state='open'])
+      ):not(
+        :is([data-hover-variant], [data-hover-color]):not(:is([data-selected], [data-state='open']))
+      ):is(button, a[href]):not(:disabled, [data-disabled], [aria-disabled='true'])
+  ):hover {
+    background-color: var(--role-wash-hover, var(--role-wash));
+    outline-color: var(--role-edge-hover, var(--role-edge));
+  }
+
+  :where(
+    :is(
+        [data-color][data-variant='outlined']:not(
+            [data-selected-variant]:is([data-selected], [data-state='open']),
+            [data-hover-variant]:not(:is([data-selected], [data-state='open']))
+          ),
+        [data-color][data-selected-variant='outlined']:is([data-selected], [data-state='open']),
+        [data-color][data-hover-variant='outlined']:not(:is([data-selected], [data-state='open']))
+      ):is(button, a[href]):not(:disabled, [data-disabled], [aria-disabled='true'])
+  ):active {
+    background-color: var(--role-wash-active, var(--role-wash-hover, var(--role-wash)));
+    outline-color: var(--role-edge-active, var(--role-edge-hover, var(--role-edge)));
+  }
+
+  :where(
+    [data-color][data-variant='outlined']:not(
+        [data-selected-variant]:is([data-selected], [data-state='open'])
+      ),
+    [data-color][data-selected-variant='outlined']:is([data-selected], [data-state='open'])
+  ):is([data-disabled], :disabled) {
+    background-color: var(--role-wash-disabled, var(--role-wash));
+    color: var(--role-text-disabled, var(--role-text));
+    outline-color: var(--role-edge-disabled, var(--role-edge));
+  }
+
+  :where(
+    [data-color][data-variant='raised']:not(
+        [data-selected-variant]:is([data-selected], [data-state='open']),
+        [data-hover-variant]:not(:is([data-selected], [data-state='open'])):is(button, a[href]):not(
+            :disabled,
+            [data-disabled],
+            [aria-disabled='true']
+          ):is(:hover, :active)
+      ),
+    [data-color][data-selected-variant='raised']:is([data-selected], [data-state='open']),
+    [data-color][data-hover-variant='raised']:not(:is([data-selected], [data-state='open'])):is(
+        button,
+        a[href]
+      ):not(:disabled, [data-disabled], [aria-disabled='true']):is(:hover, :active)
+  ) {
+    background-color: var(--surface-raised);
+    color: var(--role-text);
+    outline: 1px solid var(--role-edge);
+    outline-offset: -1px;
+  }
+
+  :where(
+    :is(
+        [data-color][data-variant='raised']:not(
+            [data-selected-variant]:is([data-selected], [data-state='open'])
+          ),
+        [data-color][data-selected-variant='raised']:is([data-selected], [data-state='open'])
+      ):not(
+        :is([data-hover-variant], [data-hover-color]):not(:is([data-selected], [data-state='open']))
+      ):is(button, a[href]):not(:disabled, [data-disabled], [aria-disabled='true'])
+  ):hover {
+    background-color: var(--surface-raised-hover);
+    outline-color: var(--role-edge-hover, var(--role-edge));
+  }
+
+  :where(
+    :is(
+        [data-color][data-variant='raised']:not(
+            [data-selected-variant]:is([data-selected], [data-state='open']),
+            [data-hover-variant]:not(:is([data-selected], [data-state='open']))
+          ),
+        [data-color][data-selected-variant='raised']:is([data-selected], [data-state='open']),
+        [data-color][data-hover-variant='raised']:not(:is([data-selected], [data-state='open']))
+      ):is(button, a[href]):not(:disabled, [data-disabled], [aria-disabled='true'])
+  ):active {
+    background-color: var(--surface-raised-hover);
+    outline-color: var(--role-edge-active, var(--role-edge-hover, var(--role-edge)));
+  }
+
+  :where(
+    [data-color][data-variant='raised']:not(
+        [data-selected-variant]:is([data-selected], [data-state='open'])
+      ),
+    [data-color][data-selected-variant='raised']:is([data-selected], [data-state='open'])
+  ):is([data-disabled], :disabled) {
+    background-color: var(--surface-raised);
+    color: var(--role-text-disabled, var(--role-text));
+    outline-color: var(--role-edge-disabled, var(--role-edge));
+  }
+
+  :where(
+    [data-color][data-variant='ghost']:not(
+        [data-selected-variant]:is([data-selected], [data-state='open']),
+        [data-hover-variant]:not(:is([data-selected], [data-state='open'])):is(button, a[href]):not(
+            :disabled,
+            [data-disabled],
+            [aria-disabled='true']
+          ):is(:hover, :active)
+      ),
+    [data-color][data-selected-variant='ghost']:is([data-selected], [data-state='open']),
+    [data-color][data-hover-variant='ghost']:not(:is([data-selected], [data-state='open'])):is(
+        button,
+        a[href]
+      ):not(:disabled, [data-disabled], [aria-disabled='true']):is(:hover, :active)
+  ) {
+    background-color: var(--role-wash);
+    color: var(--role-text);
+  }
+
+  :where(
+    :is(
+        [data-color][data-variant='ghost']:not(
+            [data-selected-variant]:is([data-selected], [data-state='open'])
+          ),
+        [data-color][data-selected-variant='ghost']:is([data-selected], [data-state='open'])
+      ):not(
+        :is([data-hover-variant], [data-hover-color]):not(:is([data-selected], [data-state='open']))
+      ):is(button, a[href]):not(:disabled, [data-disabled], [aria-disabled='true'])
+  ):hover {
+    background-color: var(--role-wash-hover, var(--role-wash));
+  }
+
+  :where(
+    :is(
+        [data-color][data-variant='ghost']:not(
+            [data-selected-variant]:is([data-selected], [data-state='open']),
+            [data-hover-variant]:not(:is([data-selected], [data-state='open']))
+          ),
+        [data-color][data-selected-variant='ghost']:is([data-selected], [data-state='open']),
+        [data-color][data-hover-variant='ghost']:not(:is([data-selected], [data-state='open']))
+      ):is(button, a[href]):not(:disabled, [data-disabled], [aria-disabled='true'])
+  ):active {
+    background-color: var(--role-wash-active, var(--role-wash-hover, var(--role-wash)));
+  }
+
+  :where(
+    [data-color][data-variant='ghost']:not(
+        [data-selected-variant]:is([data-selected], [data-state='open'])
+      ),
+    [data-color][data-selected-variant='ghost']:is([data-selected], [data-state='open'])
+  ):is([data-disabled], :disabled) {
+    background-color: var(--role-wash-disabled, var(--role-wash));
+    color: var(--role-text-disabled, var(--role-text));
+  }
+
+  :where([data-color][data-variant='bare']) {
+    color: var(--role-text);
+  }
+
+  :where(
+    [data-color][data-variant='bare']:not(
+        [data-hover-color]:not(:is([data-selected], [data-state='open']))
+      ):is(button, a[href]):not(:disabled, [data-disabled], [aria-disabled='true'])
+  ):hover {
+    color: var(--role-text-hover, var(--role-text));
+  }
+
+  :where(
+    [data-color][data-variant='bare']:is(button, a[href]):not(
+        :disabled,
+        [data-disabled],
+        [aria-disabled='true']
+      )
+  ):active {
+    color: var(--role-text-active, var(--role-text-hover, var(--role-text)));
+  }
+
+  :where([data-color][data-variant='bare']):is([data-disabled], :disabled) {
+    color: var(--role-text-disabled, var(--role-text));
+  }
+
+  :where([data-color][data-variant='inline']) {
+    color: var(--role-text);
+  }
+
+  :where(
+    [data-color][data-variant='inline']:not(
+        [data-hover-color]:not(:is([data-selected], [data-state='open']))
+      ):is(button, a[href]):not(:disabled, [data-disabled], [aria-disabled='true'])
+  ):hover {
+    color: var(--role-text-hover, var(--role-text));
+    text-decoration-line: underline;
+  }
+
+  :where(
+    [data-color][data-variant='inline']:is(button, a[href]):not(
+        :disabled,
+        [data-disabled],
+        [aria-disabled='true']
+      )
+  ):active {
+    color: var(--role-text-active, var(--role-text-hover, var(--role-text)));
+  }
+
+  :where([data-color][data-variant='inline']):is([data-disabled], :disabled) {
+    color: var(--role-text-disabled, var(--role-text));
+  }
+}

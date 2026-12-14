@@ -1,0 +1,9 @@
+@layer components {
+  [data-loading]:has(> [data-slot='fallback-spinner']) {
+    position: relative;
+    -webkit-text-fill-color: transparent;
+  }
+  [data-loading]:has(> [data-slot='fallback-spinner']) > svg {
+    visibility: hidden;
+  }
+}

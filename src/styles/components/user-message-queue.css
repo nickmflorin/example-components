@@ -1,0 +1,27 @@
+@layer components {
+  @media (prefers-reduced-motion: no-preference) {
+    .user-message-queue-wiggle {
+      animation: user-message-queue-wiggle 600ms ease-in-out;
+      transform-origin: 50% 20%;
+    }
+  }
+}
+
+@keyframes user-message-queue-wiggle {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  20% {
+    transform: rotate(-14deg);
+  }
+  40% {
+    transform: rotate(12deg);
+  }
+  60% {
+    transform: rotate(-8deg);
+  }
+  80% {
+    transform: rotate(4deg);
+  }
+}

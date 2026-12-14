@@ -1,0 +1,212 @@
+/**
+ * Defines the status colours: the five tones a message, a badge or a field reports a status in.
+ *
+ * Each tone's anchor is put through the same steps, so one step does one job for every tone:
+ *
+ * 1. **Vivid**: The colour at full strength, for an icon, a solid fill and an invalid border.
+ * 2. **Strong**: The text that reads against the page.
+ * 3. **Muted**: A message's border and a focus ring.
+ * 4. **Subtle**: An icon circle and a soft pill.
+ * 5. **Faint**: A message's background.
+ * 6. **On vivid**: The text a solid fill carries.
+ * 7. **Title**: A tinted message's title.
+ *
+ * The light palette darkens each anchor so the vivid step holds against a white page, and the dark
+ * palette under `.dark` uses the anchor as it stands.
+ */
+
+/**
+ * Defines the opacity each translucent step of a status tone is drawn at.
+ */
+:root {
+  --alpha-muted: 0.3;
+  --alpha-subtle: 0.12;
+  --alpha-faint: 0.06;
+}
+
+.dark {
+  --alpha-muted: 0.32;
+  --alpha-subtle: 0.16;
+}
+
+:root {
+  --error-vivid: var(--garnet);
+  --error-strong: oklch(from var(--garnet) 0.42 calc(c * 0.9) h);
+  --error-muted: oklch(from var(--error-vivid) l c h / var(--alpha-muted));
+  --error-subtle: oklch(from var(--error-vivid) l c h / var(--alpha-subtle));
+  --error-faint: oklch(from var(--error-vivid) l c h / var(--alpha-faint));
+  --error-on-vivid: var(--white);
+  --error-title: var(--error-strong);
+}
+
+/**
+ * Defines the error tone's steps on the dark palette.
+ *
+ * Garnet is dark enough that its fill carries white on both palettes, so the dark palette keeps the
+ * light palette's vivid step and the text drawn on it.
+ */
+.dark {
+  /* A red lifted this far at its own hue reads as pink rather than as an error, so the strong step
+     turns toward orange as it lightens. */
+  --error-strong: oklch(from var(--garnet) 0.8 calc(c * 0.65) calc(h + 15));
+  --error-title: var(--white);
+}
+
+@theme inline {
+  --color-error-vivid: var(--error-vivid);
+  --color-error-strong: var(--error-strong);
+  --color-error-muted: var(--error-muted);
+  --color-error-subtle: var(--error-subtle);
+  --color-error-faint: var(--error-faint);
+  --color-error-title: var(--error-title);
+  --color-error-on-vivid: var(--error-on-vivid);
+}
+
+:root {
+  --warning-vivid: oklch(from var(--copper) 0.55 calc(c * 1.05) h);
+  --warning-strong: oklch(from var(--copper) 0.42 calc(c * 0.9) h);
+  --warning-muted: oklch(from var(--warning-vivid) l c h / var(--alpha-muted));
+  --warning-subtle: oklch(from var(--warning-vivid) l c h / var(--alpha-subtle));
+  --warning-faint: oklch(from var(--warning-vivid) l c h / var(--alpha-faint));
+  --warning-on-vivid: var(--white);
+  --warning-title: var(--warning-strong);
+}
+
+.dark {
+  --warning-vivid: var(--copper);
+  --warning-strong: oklch(from var(--copper) 0.87 calc(c * 0.5) h);
+  --warning-on-vivid: var(--ink-warm);
+  --warning-title: var(--white);
+}
+
+@theme inline {
+  --color-warning-vivid: var(--warning-vivid);
+  --color-warning-strong: var(--warning-strong);
+  --color-warning-muted: var(--warning-muted);
+  --color-warning-subtle: var(--warning-subtle);
+  --color-warning-faint: var(--warning-faint);
+  --color-warning-title: var(--warning-title);
+  --color-warning-on-vivid: var(--warning-on-vivid);
+}
+
+:root {
+  --success-vivid: oklch(from var(--sage) 0.55 calc(c * 1.05) h);
+  --success-strong: oklch(from var(--sage) 0.42 calc(c * 0.9) h);
+  --success-muted: oklch(from var(--success-vivid) l c h / var(--alpha-muted));
+  --success-subtle: oklch(from var(--success-vivid) l c h / var(--alpha-subtle));
+  --success-faint: oklch(from var(--success-vivid) l c h / var(--alpha-faint));
+  --success-on-vivid: var(--white);
+  --success-title: var(--success-strong);
+}
+
+.dark {
+  --success-vivid: var(--sage);
+  --success-strong: oklch(from var(--sage) 0.87 calc(c * 0.5) h);
+  --success-on-vivid: var(--ink-warm);
+  --success-title: var(--white);
+}
+
+@theme inline {
+  --color-success-vivid: var(--success-vivid);
+  --color-success-strong: var(--success-strong);
+  --color-success-muted: var(--success-muted);
+  --color-success-subtle: var(--success-subtle);
+  --color-success-faint: var(--success-faint);
+  --color-success-title: var(--success-title);
+  --color-success-on-vivid: var(--success-on-vivid);
+}
+
+:root {
+  --info-vivid: oklch(from var(--steel) 0.55 calc(c * 1.05) h);
+  --info-strong: oklch(from var(--steel) 0.42 calc(c * 0.9) h);
+  --info-muted: oklch(from var(--info-vivid) l c h / var(--alpha-muted));
+  --info-subtle: oklch(from var(--info-vivid) l c h / var(--alpha-subtle));
+  --info-faint: oklch(from var(--info-vivid) l c h / var(--alpha-faint));
+  --info-on-vivid: var(--white);
+  --info-title: var(--info-strong);
+}
+
+.dark {
+  --info-vivid: var(--steel);
+  --info-strong: oklch(from var(--steel) 0.87 calc(c * 0.5) h);
+  --info-on-vivid: var(--ink-warm);
+  --info-title: var(--white);
+}
+
+@theme inline {
+  --color-info-vivid: var(--info-vivid);
+  --color-info-strong: var(--info-strong);
+  --color-info-muted: var(--info-muted);
+  --color-info-subtle: var(--info-subtle);
+  --color-info-faint: var(--info-faint);
+  --color-info-title: var(--info-title);
+  --color-info-on-vivid: var(--info-on-vivid);
+}
+
+/**
+ * Defines the empty tone's steps.
+ *
+ * The tone is drawn from the application's own neutral greys rather than from a colour, so an empty
+ * space reads as part of the interface rather than as a message.
+ */
+:root {
+  --empty-vivid: oklch(from var(--slate) 0.55 calc(c * 1.05) h);
+  --empty-strong: oklch(from var(--slate) 0.42 calc(c * 0.9) h);
+  --empty-muted: oklch(from var(--empty-vivid) l c h / var(--alpha-muted));
+  --empty-subtle: oklch(from var(--empty-vivid) l c h / var(--alpha-subtle));
+  --empty-faint: oklch(from var(--empty-vivid) l c h / var(--alpha-faint));
+  --empty-on-vivid: var(--white);
+  --empty-title: var(--empty-strong);
+}
+
+.dark {
+  --empty-vivid: var(--slate);
+  /* A grey lifted as far as the other tones' strong steps washes out to white, so this step stays
+     darker and keeps more of its chroma: empty text has to stay plainly grey while still reading at
+     better than 6:1. */
+  --empty-strong: oklch(from var(--slate) 0.8 calc(c * 0.8) h);
+  --empty-on-vivid: var(--ink-warm);
+  --empty-title: var(--white);
+}
+
+@theme inline {
+  --color-empty-vivid: var(--empty-vivid);
+  --color-empty-strong: var(--empty-strong);
+  --color-empty-muted: var(--empty-muted);
+  --color-empty-subtle: var(--empty-subtle);
+  --color-empty-faint: var(--empty-faint);
+  --color-empty-title: var(--empty-title);
+  --color-empty-on-vivid: var(--empty-on-vivid);
+}
+
+/**
+ * Defines the single-name status roles, each an alias for one step of its tone:
+ *
+ * 1. **Destructive**: `--destructive` is the error colour at full strength.
+ * 2. **Alerts**: `--success`, `--warning` and `--info` are the washes behind an alert, with their
+ *    `-foreground` as its text.
+ * 3. **Indicator**: `--success-indicator` is the confirmation mark.
+ */
+:root {
+  --destructive: var(--error-vivid);
+  --destructive-foreground: var(--error-on-vivid);
+  --success: var(--success-subtle);
+  --success-foreground: var(--success-strong);
+  --warning: var(--warning-subtle);
+  --warning-foreground: var(--warning-strong);
+  --info: var(--info-subtle);
+  --info-foreground: var(--info-strong);
+  --success-indicator: var(--success-vivid);
+}
+
+@theme inline {
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-success-indicator: var(--success-indicator);
+}

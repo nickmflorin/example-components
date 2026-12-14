@@ -1,0 +1,26 @@
+/**
+ * Imports the parts of the shared stylesheet, the one entry every application imports after
+ * `tailwindcss`.
+ */
+
+/* The overlay components this package ships are written against the enter and exit utilities
+   `tw-animate-css` provides, so without it every overlay snaps into place instead of animating. */
+@import 'tw-animate-css';
+
+/* Each file sees only what was imported above it, so `bands.css` follows `breakpoints.css`: the
+   bands name its breakpoints with `@variant`, and imported first they fail the build on an unknown
+   variant. */
+@import './fonts.css';
+@import './theme/index.css';
+@import './base.css';
+@import './breakpoints.css';
+@import './bands.css';
+@import './containers.css';
+@import './typography.css';
+@import './components/index.css';
+/* Tailwind emits variants in registration order, so the outline variants register after `dark` (the
+   theme) and `card-selected` (the components) to sort after them. */
+@import './outline.css';
+@import './autofill.css';
+@import './search.css';
+@import './scrollbar.css';

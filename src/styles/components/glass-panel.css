@@ -1,0 +1,111 @@
+@layer components {
+  @property --glass-fade-top {
+    syntax: '<length>';
+    inherits: false;
+    initial-value: 0px;
+  }
+  @property --glass-fade-bottom {
+    syntax: '<length>';
+    inherits: false;
+    initial-value: 0px;
+  }
+  @keyframes glass-fade-open-top {
+    to {
+      --glass-fade-top: var(--glass-fade-length, 3.5rem);
+    }
+  }
+  @keyframes glass-fade-close-bottom {
+    from {
+      --glass-fade-bottom: var(--glass-fade-length, 3.5rem);
+    }
+    to {
+      --glass-fade-bottom: 0px;
+    }
+  }
+  /**
+   * Styles a scrolling glass panel whose text fades out at the edges it scrolls past.
+   *
+   * A fade tells the reader there is more to read, so one drawn where the text ends suggests a
+   * passage continues after it has finished. Where scroll-driven animations run, the rule under
+   * `@supports` fades only an edge with text beyond it. A browser without them gets this rule,
+   * which fades the bottom whatever the scroll, because a hard edge across a cut line of text is
+   * the worse fault.
+   *
+   * A consumer sets how far the fade reaches with `--glass-fade-length`, a length rather than a
+   * share of the panel, so a panel short enough that the default covers most of it sets a shorter
+   * one.
+   */
+  .glass-panel-fade {
+    /* The fade reaches full transparency short of the edge, because the panel clips its text there
+       and a glyph sliced while still faintly drawn reads as a line. */
+    mask-image:
+      linear-gradient(
+        to bottom,
+        #000 calc(100% - var(--glass-fade-length, 3.5rem)),
+        transparent calc(100% - var(--glass-fade-length, 3.5rem) * 0.25)
+      ),
+      linear-gradient(#000, #000);
+    -webkit-mask-image:
+      linear-gradient(
+        to bottom,
+        #000 calc(100% - var(--glass-fade-length, 3.5rem)),
+        transparent calc(100% - var(--glass-fade-length, 3.5rem) * 0.25)
+      ),
+      linear-gradient(#000, #000);
+    /* A mask covers the element's own scrollbar as well as its text, so the second layer is an
+       opaque strip the scrollbar's width down the trailing edge, which layers add to the fade: the
+       scrollbar is drawn whole at every scroll position while the text still fades. The width is
+       the one `.scrollbar-thin` gives its track. */
+    mask-size:
+      100% 100%,
+      var(--glass-scrollbar-width, 8px) 100%;
+    -webkit-mask-size:
+      100% 100%,
+      var(--glass-scrollbar-width, 8px) 100%;
+    mask-position:
+      0 0,
+      100% 0;
+    -webkit-mask-position:
+      0 0,
+      100% 0;
+    mask-repeat: no-repeat;
+    -webkit-mask-repeat: no-repeat;
+  }
+  @supports (animation-timeline: scroll()) {
+    .glass-panel-fade {
+      mask-image:
+        linear-gradient(
+          to bottom,
+          transparent 0,
+          transparent calc(var(--glass-fade-top) * 0.25),
+          #000 var(--glass-fade-top),
+          #000 calc(100% - var(--glass-fade-bottom)),
+          transparent calc(100% - var(--glass-fade-bottom) * 0.25),
+          transparent 100%
+        ),
+        linear-gradient(#000, #000);
+      -webkit-mask-image:
+        linear-gradient(
+          to bottom,
+          transparent 0,
+          transparent calc(var(--glass-fade-top) * 0.25),
+          #000 var(--glass-fade-top),
+          #000 calc(100% - var(--glass-fade-bottom)),
+          transparent calc(100% - var(--glass-fade-bottom) * 0.25),
+          transparent 100%
+        ),
+        linear-gradient(#000, #000);
+      /* The animation is set in longhands, because the `animation` shorthand resets
+         `animation-timeline` to `auto` and sets the duration to `0s`, where a scroll timeline needs
+         `auto`. */
+      animation-name: glass-fade-open-top, glass-fade-close-bottom;
+      animation-duration: auto, auto;
+      animation-timing-function: linear, linear;
+      animation-fill-mode: both, both;
+      animation-timeline: scroll(self block), scroll(self block);
+      animation-range:
+        0 var(--glass-fade-length, 3.5rem),
+        calc(100% - var(--glass-fade-length, 3.5rem)) 100%;
+    }
+  }
+}

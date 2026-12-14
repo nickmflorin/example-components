@@ -1,0 +1,27 @@
+@layer components {
+  .tile[data-interactive] {
+    @apply motion-safe:transition-[outline-color] motion-safe:duration-200;
+
+    @variant hovered {
+      @apply outline-hover;
+    }
+
+    @variant pressed-within {
+      @apply outline-press;
+    }
+  }
+
+  .tile[data-selected] {
+    @variant card-selected {
+      @apply outline-press;
+    }
+  }
+
+  .tile[data-selected][data-interactive] {
+    @variant card-selected {
+      @variant hovered {
+        @apply outline-press;
+      }
+    }
+  }
+}

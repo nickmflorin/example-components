@@ -1,0 +1,435 @@
+@layer base {
+  :where(
+    [data-color='primary']:not(
+      [data-selected-color]:is([data-selected], [data-state='open']),
+      [data-hover-color]:not(:is([data-selected], [data-state='open'])):is(button, a[href]):not(
+          :disabled,
+          [data-disabled],
+          [aria-disabled='true']
+        ):is(:hover, :active)
+    ),
+    [data-hover-color='primary']:not(:is([data-selected], [data-state='open'])):is(
+        button,
+        a[href]
+      ):not(:disabled, [data-disabled], [aria-disabled='true']):is(:hover, :active),
+    [data-selected-color='primary']:is([data-selected], [data-state='open'])
+  ) {
+    --role-fill: var(--primary);
+    --role-fill-hover: color-mix(in oklab, var(--primary) 90%, var(--foreground));
+    --role-fill-active: color-mix(in oklab, var(--primary) 82%, var(--foreground));
+    --role-on-fill: var(--primary-foreground);
+    --role-text: var(--primary-text);
+    --role-edge: color-mix(in oklab, var(--primary) 50%, transparent);
+    --role-edge-hover: var(--primary);
+    --role-wash: transparent;
+    --role-wash-hover: color-mix(in oklab, var(--primary) 8%, transparent);
+    --role-wash-active: color-mix(in oklab, var(--primary) 14%, transparent);
+    --role-tint: color-mix(in oklab, var(--primary) 12%, transparent);
+    --role-tint-hover: color-mix(in oklab, var(--primary) 18%, transparent);
+    --role-tint-active: color-mix(in oklab, var(--primary) 24%, transparent);
+    --role-ring: color-mix(in oklab, var(--ring) 50%, transparent);
+  }
+
+  :where(
+    [data-color='primary-dull']:not(
+      [data-selected-color]:is([data-selected], [data-state='open']),
+      [data-hover-color]:not(:is([data-selected], [data-state='open'])):is(button, a[href]):not(
+          :disabled,
+          [data-disabled],
+          [aria-disabled='true']
+        ):is(:hover, :active)
+    ),
+    [data-hover-color='primary-dull']:not(:is([data-selected], [data-state='open'])):is(
+        button,
+        a[href]
+      ):not(:disabled, [data-disabled], [aria-disabled='true']):is(:hover, :active),
+    [data-selected-color='primary-dull']:is([data-selected], [data-state='open'])
+  ) {
+    --role-fill: var(--primary-dull);
+    --role-fill-hover: color-mix(in oklab, var(--primary-dull) 90%, var(--foreground));
+    --role-fill-active: color-mix(in oklab, var(--primary-dull) 82%, var(--foreground));
+    --role-on-fill: var(--primary-foreground);
+    --role-text: var(--primary-text);
+    --role-edge: color-mix(in oklab, var(--primary) 50%, transparent);
+    --role-edge-hover: var(--primary);
+    --role-wash: transparent;
+    --role-wash-hover: color-mix(in oklab, var(--primary) 8%, transparent);
+    --role-wash-active: color-mix(in oklab, var(--primary) 14%, transparent);
+    --role-tint: color-mix(in oklab, var(--primary) 12%, transparent);
+    --role-tint-hover: color-mix(in oklab, var(--primary) 18%, transparent);
+    --role-tint-active: color-mix(in oklab, var(--primary) 24%, transparent);
+    --role-ring: color-mix(in oklab, var(--ring) 50%, transparent);
+  }
+
+  :where(
+    [data-color='neutral']:not(
+      [data-selected-color]:is([data-selected], [data-state='open']),
+      [data-hover-color]:not(:is([data-selected], [data-state='open'])):is(button, a[href]):not(
+          :disabled,
+          [data-disabled],
+          [aria-disabled='true']
+        ):is(:hover, :active)
+    ),
+    [data-hover-color='neutral']:not(:is([data-selected], [data-state='open'])):is(
+        button,
+        a[href]
+      ):not(:disabled, [data-disabled], [aria-disabled='true']):is(:hover, :active),
+    [data-selected-color='neutral']:is([data-selected], [data-state='open'])
+  ) {
+    --role-fill: var(--foreground);
+    --role-fill-hover: color-mix(in oklab, var(--foreground) 88%, var(--background));
+    --role-fill-active: color-mix(in oklab, var(--foreground) 78%, var(--background));
+    --role-on-fill: var(--background);
+    --role-text: var(--foreground);
+    --role-edge: var(--border);
+    --role-edge-hover: color-mix(in oklab, var(--foreground) 40%, transparent);
+    --role-wash: transparent;
+    --role-wash-hover: color-mix(in oklab, var(--foreground) 6%, transparent);
+    --role-wash-active: color-mix(in oklab, var(--foreground) 10%, transparent);
+    --role-tint: color-mix(in oklab, var(--foreground) 8%, transparent);
+    --role-tint-hover: color-mix(in oklab, var(--foreground) 12%, transparent);
+    --role-tint-active: color-mix(in oklab, var(--foreground) 16%, transparent);
+    --role-ring: color-mix(in oklab, var(--ring) 50%, transparent);
+  }
+
+  :where(
+    [data-color='muted']:not(
+      [data-selected-color]:is([data-selected], [data-state='open']),
+      [data-hover-color]:not(:is([data-selected], [data-state='open'])):is(button, a[href]):not(
+          :disabled,
+          [data-disabled],
+          [aria-disabled='true']
+        ):is(:hover, :active)
+    ),
+    [data-hover-color='muted']:not(:is([data-selected], [data-state='open'])):is(
+        button,
+        a[href]
+      ):not(:disabled, [data-disabled], [aria-disabled='true']):is(:hover, :active),
+    [data-selected-color='muted']:is([data-selected], [data-state='open'])
+  ) {
+    --role-fill: var(--muted);
+    --role-fill-hover: color-mix(in oklab, var(--muted) 90%, var(--foreground));
+    --role-fill-active: color-mix(in oklab, var(--muted) 82%, var(--foreground));
+    --role-on-fill: var(--muted-foreground);
+    --role-text: var(--muted-foreground);
+    --role-text-hover: var(--foreground);
+    --role-edge: color-mix(in oklab, var(--muted-foreground) 50%, transparent);
+    --role-edge-hover: color-mix(in oklab, var(--muted-foreground) 80%, transparent);
+    --role-wash: transparent;
+    --role-wash-hover: var(--muted);
+    --role-wash-active: color-mix(in oklab, var(--muted-foreground) 14%, transparent);
+    --role-tint: var(--muted);
+    --role-tint-hover: color-mix(in oklab, var(--muted-foreground) 14%, transparent);
+    --role-tint-active: color-mix(in oklab, var(--muted-foreground) 20%, transparent);
+    --role-ring: color-mix(in oklab, var(--ring) 50%, transparent);
+  }
+
+  :where(
+    [data-color='white']:not(
+      [data-selected-color]:is([data-selected], [data-state='open']),
+      [data-hover-color]:not(:is([data-selected], [data-state='open'])):is(button, a[href]):not(
+          :disabled,
+          [data-disabled],
+          [aria-disabled='true']
+        ):is(:hover, :active)
+    ),
+    [data-hover-color='white']:not(:is([data-selected], [data-state='open'])):is(
+        button,
+        a[href]
+      ):not(:disabled, [data-disabled], [aria-disabled='true']):is(:hover, :active),
+    [data-selected-color='white']:is([data-selected], [data-state='open'])
+  ) {
+    --role-fill: var(--white);
+    --role-fill-hover: color-mix(in oklab, var(--white) 90%, var(--ink));
+    --role-fill-active: color-mix(in oklab, var(--white) 82%, var(--ink));
+    --role-on-fill: var(--ink);
+    --role-text: var(--white);
+    --role-edge: color-mix(in oklab, var(--white) 50%, transparent);
+    --role-wash: transparent;
+    --role-wash-hover: color-mix(in oklab, var(--white) 12%, transparent);
+    --role-wash-active: color-mix(in oklab, var(--white) 18%, transparent);
+    --role-tint: color-mix(in oklab, var(--white) 16%, transparent);
+    --role-tint-hover: color-mix(in oklab, var(--white) 22%, transparent);
+    --role-tint-active: color-mix(in oklab, var(--white) 28%, transparent);
+    --role-ring: color-mix(in oklab, var(--white) 50%, transparent);
+  }
+
+  :where(
+    [data-color='error']:not(
+      [data-selected-color]:is([data-selected], [data-state='open']),
+      [data-hover-color]:not(:is([data-selected], [data-state='open'])):is(button, a[href]):not(
+          :disabled,
+          [data-disabled],
+          [aria-disabled='true']
+        ):is(:hover, :active)
+    ),
+    [data-hover-color='error']:not(:is([data-selected], [data-state='open'])):is(
+        button,
+        a[href]
+      ):not(:disabled, [data-disabled], [aria-disabled='true']):is(:hover, :active),
+    [data-selected-color='error']:is([data-selected], [data-state='open'])
+  ) {
+    --role-fill: var(--error-vivid);
+    --role-fill-hover: color-mix(in oklab, var(--error-vivid) 90%, var(--foreground));
+    --role-fill-active: color-mix(in oklab, var(--error-vivid) 82%, var(--foreground));
+    --role-on-fill: var(--error-on-vivid);
+    --role-text: var(--error-strong);
+    --role-edge: var(--error-muted);
+    --role-edge-hover: var(--error-vivid);
+    --role-wash: transparent;
+    --role-wash-hover: var(--error-subtle);
+    --role-wash-active: color-mix(in oklab, var(--error-vivid) 22%, transparent);
+    --role-tint: var(--error-subtle);
+    --role-tint-hover: color-mix(in oklab, var(--error-vivid) 20%, transparent);
+    --role-tint-active: color-mix(in oklab, var(--error-vivid) 26%, transparent);
+    --role-ring: var(--error-muted);
+  }
+
+  :where(
+    [data-color='warning']:not(
+      [data-selected-color]:is([data-selected], [data-state='open']),
+      [data-hover-color]:not(:is([data-selected], [data-state='open'])):is(button, a[href]):not(
+          :disabled,
+          [data-disabled],
+          [aria-disabled='true']
+        ):is(:hover, :active)
+    ),
+    [data-hover-color='warning']:not(:is([data-selected], [data-state='open'])):is(
+        button,
+        a[href]
+      ):not(:disabled, [data-disabled], [aria-disabled='true']):is(:hover, :active),
+    [data-selected-color='warning']:is([data-selected], [data-state='open'])
+  ) {
+    --role-fill: var(--warning-vivid);
+    --role-fill-hover: color-mix(in oklab, var(--warning-vivid) 90%, var(--foreground));
+    --role-fill-active: color-mix(in oklab, var(--warning-vivid) 82%, var(--foreground));
+    --role-on-fill: var(--warning-on-vivid);
+    --role-text: var(--warning-strong);
+    --role-edge: var(--warning-muted);
+    --role-edge-hover: var(--warning-vivid);
+    --role-wash: transparent;
+    --role-wash-hover: var(--warning-subtle);
+    --role-wash-active: color-mix(in oklab, var(--warning-vivid) 22%, transparent);
+    --role-tint: var(--warning-subtle);
+    --role-tint-hover: color-mix(in oklab, var(--warning-vivid) 20%, transparent);
+    --role-tint-active: color-mix(in oklab, var(--warning-vivid) 26%, transparent);
+    --role-ring: var(--warning-muted);
+  }
+
+  :where(
+    [data-color='success']:not(
+      [data-selected-color]:is([data-selected], [data-state='open']),
+      [data-hover-color]:not(:is([data-selected], [data-state='open'])):is(button, a[href]):not(
+          :disabled,
+          [data-disabled],
+          [aria-disabled='true']
+        ):is(:hover, :active)
+    ),
+    [data-hover-color='success']:not(:is([data-selected], [data-state='open'])):is(
+        button,
+        a[href]
+      ):not(:disabled, [data-disabled], [aria-disabled='true']):is(:hover, :active),
+    [data-selected-color='success']:is([data-selected], [data-state='open'])
+  ) {
+    --role-fill: var(--success-vivid);
+    --role-fill-hover: color-mix(in oklab, var(--success-vivid) 90%, var(--foreground));
+    --role-fill-active: color-mix(in oklab, var(--success-vivid) 82%, var(--foreground));
+    --role-on-fill: var(--success-on-vivid);
+    --role-text: var(--success-strong);
+    --role-edge: var(--success-muted);
+    --role-edge-hover: var(--success-vivid);
+    --role-wash: transparent;
+    --role-wash-hover: var(--success-subtle);
+    --role-wash-active: color-mix(in oklab, var(--success-vivid) 22%, transparent);
+    --role-tint: var(--success-subtle);
+    --role-tint-hover: color-mix(in oklab, var(--success-vivid) 20%, transparent);
+    --role-tint-active: color-mix(in oklab, var(--success-vivid) 26%, transparent);
+    --role-ring: var(--success-muted);
+  }
+
+  :where(
+    [data-color='info']:not(
+      [data-selected-color]:is([data-selected], [data-state='open']),
+      [data-hover-color]:not(:is([data-selected], [data-state='open'])):is(button, a[href]):not(
+          :disabled,
+          [data-disabled],
+          [aria-disabled='true']
+        ):is(:hover, :active)
+    ),
+    [data-hover-color='info']:not(:is([data-selected], [data-state='open'])):is(
+        button,
+        a[href]
+      ):not(:disabled, [data-disabled], [aria-disabled='true']):is(:hover, :active),
+    [data-selected-color='info']:is([data-selected], [data-state='open'])
+  ) {
+    --role-fill: var(--info-vivid);
+    --role-fill-hover: color-mix(in oklab, var(--info-vivid) 90%, var(--foreground));
+    --role-fill-active: color-mix(in oklab, var(--info-vivid) 82%, var(--foreground));
+    --role-on-fill: var(--info-on-vivid);
+    --role-text: var(--info-strong);
+    --role-edge: var(--info-muted);
+    --role-edge-hover: var(--info-vivid);
+    --role-wash: transparent;
+    --role-wash-hover: var(--info-subtle);
+    --role-wash-active: color-mix(in oklab, var(--info-vivid) 22%, transparent);
+    --role-tint: var(--info-subtle);
+    --role-tint-hover: color-mix(in oklab, var(--info-vivid) 20%, transparent);
+    --role-tint-active: color-mix(in oklab, var(--info-vivid) 26%, transparent);
+    --role-ring: var(--info-muted);
+  }
+
+  :where(
+    [data-color='empty']:not(
+      [data-selected-color]:is([data-selected], [data-state='open']),
+      [data-hover-color]:not(:is([data-selected], [data-state='open'])):is(button, a[href]):not(
+          :disabled,
+          [data-disabled],
+          [aria-disabled='true']
+        ):is(:hover, :active)
+    ),
+    [data-hover-color='empty']:not(:is([data-selected], [data-state='open'])):is(
+        button,
+        a[href]
+      ):not(:disabled, [data-disabled], [aria-disabled='true']):is(:hover, :active),
+    [data-selected-color='empty']:is([data-selected], [data-state='open'])
+  ) {
+    --role-fill: var(--empty-vivid);
+    --role-fill-hover: color-mix(in oklab, var(--empty-vivid) 90%, var(--foreground));
+    --role-fill-active: color-mix(in oklab, var(--empty-vivid) 82%, var(--foreground));
+    --role-on-fill: var(--empty-on-vivid);
+    --role-text: var(--empty-strong);
+    --role-edge: var(--empty-muted);
+    --role-edge-hover: var(--empty-vivid);
+    --role-wash: transparent;
+    --role-wash-hover: var(--empty-subtle);
+    --role-wash-active: color-mix(in oklab, var(--empty-vivid) 22%, transparent);
+    --role-tint: var(--empty-subtle);
+    --role-tint-hover: color-mix(in oklab, var(--empty-vivid) 20%, transparent);
+    --role-tint-active: color-mix(in oklab, var(--empty-vivid) 26%, transparent);
+    --role-ring: var(--empty-muted);
+  }
+
+  :where(
+    [data-color='iris']:not(
+      [data-selected-color]:is([data-selected], [data-state='open']),
+      [data-hover-color]:not(:is([data-selected], [data-state='open'])):is(button, a[href]):not(
+          :disabled,
+          [data-disabled],
+          [aria-disabled='true']
+        ):is(:hover, :active)
+    ),
+    [data-hover-color='iris']:not(:is([data-selected], [data-state='open'])):is(
+        button,
+        a[href]
+      ):not(:disabled, [data-disabled], [aria-disabled='true']):is(:hover, :active),
+    [data-selected-color='iris']:is([data-selected], [data-state='open'])
+  ) {
+    --role-fill: var(--iris-vivid);
+    --role-fill-hover: color-mix(in oklab, var(--iris-vivid) 90%, var(--foreground));
+    --role-fill-active: color-mix(in oklab, var(--iris-vivid) 82%, var(--foreground));
+    --role-on-fill: var(--iris-on-vivid);
+    --role-text: var(--iris-strong);
+    --role-edge: oklch(from var(--iris-vivid) l c h / var(--alpha-muted));
+    --role-edge-hover: var(--iris-vivid);
+    --role-wash: transparent;
+    --role-wash-hover: oklch(from var(--iris-vivid) l c h / var(--alpha-subtle));
+    --role-wash-active: color-mix(in oklab, var(--iris-vivid) 22%, transparent);
+    --role-tint: oklch(from var(--iris-vivid) l c h / var(--alpha-subtle));
+    --role-tint-hover: color-mix(in oklab, var(--iris-vivid) 20%, transparent);
+    --role-tint-active: color-mix(in oklab, var(--iris-vivid) 26%, transparent);
+    --role-ring: oklch(from var(--iris-vivid) l c h / var(--alpha-muted));
+  }
+
+  :where(
+    [data-color='copper']:not(
+      [data-selected-color]:is([data-selected], [data-state='open']),
+      [data-hover-color]:not(:is([data-selected], [data-state='open'])):is(button, a[href]):not(
+          :disabled,
+          [data-disabled],
+          [aria-disabled='true']
+        ):is(:hover, :active)
+    ),
+    [data-hover-color='copper']:not(:is([data-selected], [data-state='open'])):is(
+        button,
+        a[href]
+      ):not(:disabled, [data-disabled], [aria-disabled='true']):is(:hover, :active),
+    [data-selected-color='copper']:is([data-selected], [data-state='open'])
+  ) {
+    --role-fill: var(--copper-vivid);
+    --role-fill-hover: color-mix(in oklab, var(--copper-vivid) 90%, var(--foreground));
+    --role-fill-active: color-mix(in oklab, var(--copper-vivid) 82%, var(--foreground));
+    --role-on-fill: var(--copper-on-vivid);
+    --role-text: var(--copper-strong);
+    --role-edge: oklch(from var(--copper-vivid) l c h / var(--alpha-muted));
+    --role-edge-hover: var(--copper-vivid);
+    --role-wash: transparent;
+    --role-wash-hover: oklch(from var(--copper-vivid) l c h / var(--alpha-subtle));
+    --role-wash-active: color-mix(in oklab, var(--copper-vivid) 22%, transparent);
+    --role-tint: oklch(from var(--copper-vivid) l c h / var(--alpha-subtle));
+    --role-tint-hover: color-mix(in oklab, var(--copper-vivid) 20%, transparent);
+    --role-tint-active: color-mix(in oklab, var(--copper-vivid) 26%, transparent);
+    --role-ring: oklch(from var(--copper-vivid) l c h / var(--alpha-muted));
+  }
+
+  :where(
+    [data-color='orange']:not(
+      [data-selected-color]:is([data-selected], [data-state='open']),
+      [data-hover-color]:not(:is([data-selected], [data-state='open'])):is(button, a[href]):not(
+          :disabled,
+          [data-disabled],
+          [aria-disabled='true']
+        ):is(:hover, :active)
+    ),
+    [data-hover-color='orange']:not(:is([data-selected], [data-state='open'])):is(
+        button,
+        a[href]
+      ):not(:disabled, [data-disabled], [aria-disabled='true']):is(:hover, :active),
+    [data-selected-color='orange']:is([data-selected], [data-state='open'])
+  ) {
+    --role-fill: var(--orange-vivid);
+    --role-fill-hover: color-mix(in oklab, var(--orange-vivid) 90%, var(--foreground));
+    --role-fill-active: color-mix(in oklab, var(--orange-vivid) 82%, var(--foreground));
+    --role-on-fill: var(--orange-on-vivid);
+    --role-text: var(--orange-strong);
+    --role-edge: oklch(from var(--orange-vivid) l c h / var(--alpha-muted));
+    --role-edge-hover: var(--orange-vivid);
+    --role-wash: transparent;
+    --role-wash-hover: oklch(from var(--orange-vivid) l c h / var(--alpha-subtle));
+    --role-wash-active: color-mix(in oklab, var(--orange-vivid) 22%, transparent);
+    --role-tint: oklch(from var(--orange-vivid) l c h / var(--alpha-subtle));
+    --role-tint-hover: color-mix(in oklab, var(--orange-vivid) 20%, transparent);
+    --role-tint-active: color-mix(in oklab, var(--orange-vivid) 26%, transparent);
+    --role-ring: oklch(from var(--orange-vivid) l c h / var(--alpha-muted));
+  }
+
+  :where(
+    [data-color='gold']:not(
+      [data-selected-color]:is([data-selected], [data-state='open']),
+      [data-hover-color]:not(:is([data-selected], [data-state='open'])):is(button, a[href]):not(
+          :disabled,
+          [data-disabled],
+          [aria-disabled='true']
+        ):is(:hover, :active)
+    ),
+    [data-hover-color='gold']:not(:is([data-selected], [data-state='open'])):is(
+        button,
+        a[href]
+      ):not(:disabled, [data-disabled], [aria-disabled='true']):is(:hover, :active),
+    [data-selected-color='gold']:is([data-selected], [data-state='open'])
+  ) {
+    --role-fill: var(--gold-vivid);
+    --role-fill-hover: color-mix(in oklab, var(--gold-vivid) 90%, var(--foreground));
+    --role-fill-active: color-mix(in oklab, var(--gold-vivid) 82%, var(--foreground));
+    --role-on-fill: var(--gold-on-vivid);
+    --role-text: var(--gold-strong);
+    --role-edge: oklch(from var(--gold-vivid) l c h / var(--alpha-muted));
+    --role-edge-hover: var(--gold-vivid);
+    --role-wash: transparent;
+    --role-wash-hover: oklch(from var(--gold-vivid) l c h / var(--alpha-subtle));
+    --role-wash-active: color-mix(in oklab, var(--gold-vivid) 22%, transparent);
+    --role-tint: oklch(from var(--gold-vivid) l c h / var(--alpha-subtle));
+    --role-tint-hover: color-mix(in oklab, var(--gold-vivid) 20%, transparent);
+    --role-tint-active: color-mix(in oklab, var(--gold-vivid) 26%, transparent);
+    --role-ring: oklch(from var(--gold-vivid) l c h / var(--alpha-muted));
+  }
+}
